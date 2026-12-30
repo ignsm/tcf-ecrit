@@ -36,7 +36,7 @@ function parseDraft(raw: unknown): Draft | null {
     typeof d.sessionId === 'string' &&
     !Number.isNaN(Date.parse(d.startedAt)) &&
     !Number.isNaN(Date.parse(d.activeSince)) &&
-    typeof d.limitSeconds === 'number' &&
+    (d.limitSeconds === null || (typeof d.limitSeconds === 'number' && d.limitSeconds > 0)) &&
     Array.isArray(d.parts) &&
     d.parts.length > 0 &&
     // A task removed from the bank cannot be resumed.

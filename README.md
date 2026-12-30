@@ -8,11 +8,11 @@ The interface is in French. Everything runs in the browser; there is no server a
 
 ## What it does
 
-- **Full exam or one task.** A full exam is the three tasks in 60 minutes. A single task runs on its recommended time (10, 20 or 30 minutes).
+- **Full exam or one task.** A simulation is three tasks drawn at random, in 60 minutes. For a single task you pick the subject from the list or let the app draw one, and you choose the time: the recommended 10, 20 or 30 minutes, any limit up to 30 minutes, or no limit at all.
 - **Exam conditions.** Clipboard, undo, drag and drop, spellcheck and text replacement are blocked. A bar of French characters (`é`, `ç`, `œ`, `«`…) inserts at the caret, as on the exam computer.
 - **The official word count.** A word is anything between two spaces, so `c'est-à-dire` is one word. Tâche 3 shows the count of each of its two parts.
 - **Pacing.** Each task shows the time spent against the recommended time, and the editor tells you what an overrun costs the tasks that follow.
-- **A bank of 56 tasks** (20 for Tâche 1, 20 for Tâche 2, 16 for Tâche 3). A task you have not written yet is always drawn first.
+- **A bank of 56 tasks** (20 for Tâche 1, 20 for Tâche 2, 16 for Tâche 3). A random draw takes a task you have not written yet first.
 - **Review.** Every text gets a score out of 20, the matching NCLC level, a short comment and a list of errors with the correction and the rule. All errors are collected on one page, grouped by type.
 - **Writing advice** for each task: structure, useful phrases and a sample text within the word limit.
 - **Your data stays with you.** Texts live in the browser's `localStorage`. You can export them to a JSON file and import them back.

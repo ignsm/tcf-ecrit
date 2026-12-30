@@ -70,6 +70,7 @@ export function Editor({ draft, onFinished }: { draft: Draft; onFinished: (sessi
   });
 
   const tasks = draft.parts.map((p) => taskById(p.taskId));
+  const timed = draft.limitSeconds !== null;
   const left = Math.max(0, Math.ceil((end - now) / 1000));
   const spent = spentSeconds(draft, Math.min(now, end));
   const part = draft.parts[draft.active];
@@ -139,8 +140,9 @@ export function Editor({ draft, onFinished }: { draft: Draft; onFinished: (sessi
             );
           })}
         </div>
-        <div className={left <= 300 ? 'exam-clock low' : 'exam-clock'} role="timer" aria-label="Temps restant">
-          {clock(left)}
+        <div className={timed && left <= 300 ? 'exam-clock low' : 'exam-clock'} role="timer" aria-label={timed ? 'Temps restant' : 'Temps écoulé'}>
+          {timed ? clock(left) : clock(spent.reduce((a, b) => a + b, 0))}
+          {!timed && <small>sans limite</small>}
         </div>
         <div className="exam-actions">
           {confirm === 'submit' && (

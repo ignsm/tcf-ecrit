@@ -20,6 +20,15 @@ const at = (minutes: number) => start.getTime() + minutes * 60_000;
 test('an exam lasts 60 minutes, a single task its recommended time', () => {
   assert.equal(newDraft('exam', exam, start).limitSeconds, 3600);
   assert.equal(newDraft('single', [exam[1]], start).limitSeconds, 1200);
+  assert.equal(newDraft('single', [exam[0]], start, 900).limitSeconds, 900);
+  assert.equal(newDraft('exam', exam, start, 900).limitSeconds, 3600);
+});
+
+test('without a limit the session never times out and keeps all the time spent', () => {
+  const draft = newDraft('single', [exam[0]], start, null);
+  assert.equal(endsAt(draft), Number.POSITIVE_INFINITY);
+  const [record] = finishDraft(draft, exam, at(95), false);
+  assert.deepEqual([record.limitSeconds, record.spentSeconds, record.finishedAt], [null, 5700, new Date(at(95)).toISOString()]);
 });
 
 test('time is booked on the task that was open', () => {

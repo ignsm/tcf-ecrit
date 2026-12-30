@@ -55,7 +55,8 @@ function Session({ texts, onReview }: { texts: TextRecord[]; onReview: (record: 
       <h2>
         {dateText(first.startedAt)} · {first.mode === 'exam' ? 'examen complet' : 'une tâche'}
         <span>
-          {minutesText(total)} sur {minutesText(first.limitSeconds)}
+          {minutesText(total)}
+          {first.limitSeconds === null ? ' · sans chrono' : ` sur ${minutesText(first.limitSeconds)}`}
           {first.timedOut ? ' · temps écoulé' : ''}
         </span>
       </h2>

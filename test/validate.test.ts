@@ -82,6 +82,7 @@ test('saved texts are read back, invalid ones are skipped', () => {
   assert.equal(texts[0].words, 3);
   assert.equal(problems.length > 2, true);
   assert.deepEqual(parseTexts([record]).texts, [record]);
+  assert.equal(parseTexts([{ ...record, limitSeconds: null }]).texts[0].limitSeconds, null);
 });
 
 test('the review request names every text and its limits', () => {

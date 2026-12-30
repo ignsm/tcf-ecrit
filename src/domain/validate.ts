@@ -143,7 +143,7 @@ function parseText(raw: unknown, at: string, problems: string[]): TextRecord | n
   if (!type) local.push(`type : ${TASK_TYPES.join(' | ')} attendu`);
   if (typeof raw.text !== 'string') local.push('text : chaîne attendue');
   if (!isTime(raw.startedAt) || !isTime(raw.finishedAt)) local.push('startedAt et finishedAt : date ISO attendue');
-  if (!isPositive(raw.limitSeconds)) local.push('limitSeconds : nombre supérieur à 0 attendu');
+  if (raw.limitSeconds != null && !isPositive(raw.limitSeconds)) local.push('limitSeconds : nombre supérieur à 0 ou null attendu');
   let review: Review | null = null;
   if (raw.review != null) {
     if (isObject(raw.review))
@@ -169,7 +169,7 @@ function parseText(raw: unknown, at: string, problems: string[]): TextRecord | n
     mode: raw.mode === 'single' ? 'single' : 'exam',
     startedAt: raw.startedAt as string,
     finishedAt: raw.finishedAt as string,
-    limitSeconds: raw.limitSeconds as number,
+    limitSeconds: (raw.limitSeconds ?? null) as number | null,
     timedOut: raw.timedOut === true,
     spentSeconds: seconds(raw.spentSeconds),
     recommendedSeconds: seconds(raw.recommendedSeconds),

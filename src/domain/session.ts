@@ -14,21 +14,26 @@ export function pickTask(type: TaskType, tasks: WritingTask[], texts: TextRecord
   return fresh[Math.floor(random() * fresh.length)];
 }
 
-export function newDraft(mode: SessionMode, picked: WritingTask[], now: Date = new Date()): Draft {
+/**
+ * Starts a session. A full exam always lasts 60 minutes.
+ * A single task runs on `limitSeconds`: its recommended time by default, `null` for no limit.
+ */
+export function newDraft(mode: SessionMode, picked: WritingTask[], now: Date = new Date(), limitSeconds: number | null = picked[0].minutes * 60): Draft {
   const p = (n: number) => String(n).padStart(2, '0');
   const stamp = `${now.getFullYear()}${p(now.getMonth() + 1)}${p(now.getDate())}-${p(now.getHours())}${p(now.getMinutes())}${p(now.getSeconds())}`;
   return {
     sessionId: `w-${stamp}`,
     mode,
     startedAt: now.toISOString(),
-    limitSeconds: mode === 'exam' ? EXAM_SECONDS : picked[0].minutes * 60,
+    limitSeconds: mode === 'exam' ? EXAM_SECONDS : limitSeconds,
     active: 0,
     activeSince: now.toISOString(),
     parts: picked.map((t) => ({ taskId: t.id, text: '', seconds: 0 })),
   };
 }
 
-export const endsAt = (draft: Draft) => Date.parse(draft.startedAt) + draft.limitSeconds * 1000;
+/** When the time runs out, in milliseconds. `Infinity` without a limit. */
+export const endsAt = (draft: Draft) => (draft.limitSeconds === null ? Number.POSITIVE_INFINITY : Date.parse(draft.startedAt) + draft.limitSeconds * 1000);
 
 /** Seconds spent on each task at `at`: what was accumulated plus the task open right now. */
 export function spentSeconds(draft: Draft, at: number): number[] {

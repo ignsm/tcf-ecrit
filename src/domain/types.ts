@@ -6,6 +6,9 @@ export const TASK_LABEL: Record<TaskType, string> = { T1: 'Tâche 1', T2: 'Tâch
 /** The whole expression écrite paper lasts 60 minutes. */
 export const EXAM_SECONDS = 60 * 60;
 
+/** Time limits offered for a single task, in minutes. The exam itself only limits the whole paper. */
+export const SINGLE_TASK_MINUTES = [10, 15, 20, 25, 30] as const;
+
 /** Tâche 3 has two parts with their own word limits. */
 export const T3_PARTS = [
   { min: 40, max: 60 },
@@ -57,7 +60,8 @@ export interface TextRecord {
   mode: SessionMode;
   startedAt: string;
   finishedAt: string;
-  limitSeconds: number;
+  /** `null`: written without a time limit. */
+  limitSeconds: number | null;
   /** The time ran out and the text was submitted automatically. */
   timedOut: boolean;
   /** Seconds the task was open. */
@@ -73,7 +77,8 @@ export interface Draft {
   sessionId: string;
   mode: SessionMode;
   startedAt: string;
-  limitSeconds: number;
+  /** `null`: no time limit, the clock only counts up. */
+  limitSeconds: number | null;
   /** Index of the open task. */
   active: number;
   /** When the open task was opened: used to time each task. */

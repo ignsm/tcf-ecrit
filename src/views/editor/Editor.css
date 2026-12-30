@@ -289,3 +289,11 @@
     grid-template-columns: 72px minmax(0, 1fr);
   }
 }
+
+.exam-clock small {
+  margin-left: 10px;
+  color: var(--ink-3);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
