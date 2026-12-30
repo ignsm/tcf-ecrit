@@ -5,7 +5,8 @@ import type { Draft, TextRecord } from './domain/types.ts';
 import { parseTexts, type ReviewPatch } from './domain/validate.ts';
 
 /**
- * Everything the app remembers lives in this browser's localStorage, under three keys.
+ * Everything the app remembers lives in this browser's localStorage: one key per slice below,
+ * plus a rescue copy of texts that could not be read (`TEXTS_BACKUP`).
  * The API key sits apart from the texts so that an export can never contain it.
  */
 const KEYS = { texts: 'tcf-ecrit:texts', draft: 'tcf-ecrit:draft', settings: 'tcf-ecrit:settings' } as const;
@@ -44,6 +45,29 @@ function parseDraft(raw: unknown): Draft | null {
     d.active >= 0 &&
     d.active < d.parts.length;
   return valid ? d : null;
+}
+
+/** Removes texts from the rescue copy, or the whole copy when `ids` is omitted. Returns `false` if storage refuses. */
+function purgeBackup(ids?: Set<string>): boolean {
+  try {
+    const raw = localStorage.getItem(TEXTS_BACKUP);
+    if (raw === null) return true;
+    let kept: unknown[] | null = null;
+    if (ids) {
+      try {
+        const parsed: unknown = JSON.parse(raw);
+        if (Array.isArray(parsed)) kept = parsed.filter((item) => !ids.has((item as { id?: string } | null)?.id ?? ''));
+      } catch {
+        // Unreadable as a whole: a single text cannot be singled out, so the copy stays until "Tout effacer".
+        return true;
+      }
+    }
+    if (kept?.length) localStorage.setItem(TEXTS_BACKUP, JSON.stringify(kept));
+    else if (kept || !ids) localStorage.removeItem(TEXTS_BACKUP);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function loadTexts(): TextRecord[] {
@@ -133,6 +157,7 @@ export const store = {
       }),
     ),
   deleteText: (id: string) =>
+    purgeBackup(new Set([id])) &&
     commit(
       'texts',
       state.texts.filter((t) => t.id !== id),
@@ -148,8 +173,8 @@ export const store = {
     return commit('texts', merged);
   },
   setSettings: (settings: Settings) => commit('settings', settings),
-  /** Removes texts, the session in progress and the API key. */
-  clear: () => commit('texts', []) && commit('draft', null) && commit('settings', DEFAULT_SETTINGS),
+  /** Removes texts and their rescue copy, the session in progress and the API key. */
+  clear: () => purgeBackup() && commit('texts', []) && commit('draft', null) && commit('settings', DEFAULT_SETTINGS),
 };
 
 export const STORAGE_FAILED = 'Le navigateur refuse d’enregistrer (stockage plein ou navigation privée).';
