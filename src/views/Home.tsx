@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { TASKS } from '../domain/bank.ts';
-import { count, scoreText } from '../domain/format.ts';
+import { scoreText } from '../domain/format.ts';
 import { newDraft, pickTask } from '../domain/session.ts';
 import { type SessionMode, SINGLE_TASK_MINUTES, TASK_LABEL, TASK_TYPES, type TaskType, type TextRecord, type WritingTask } from '../domain/types.ts';
 import { STORAGE_FAILED, store, useStore } from '../store.ts';
@@ -44,65 +44,70 @@ export function HomeView() {
 
   return (
     <>
-      <PageHead
-        title="Expression écrite"
-        lead="Comme à l’examen : consigne, zone de saisie, chrono et compteur de mots. Sans correcteur, remplacement automatique, copier-coller ni annulation. À la fin du temps, la zone se bloque et les textes sont rendus."
-      />
-      <div className="starts">
-        <button type="button" className="start exam-start" onClick={simulate}>
-          <strong>Simulation complète</strong>
-          <span>3 tâches tirées au sort</span>
-          <small>60 minutes · {TASK_TYPES.map(minutes).join(' + ')}</small>
-        </button>
-        {TASK_TYPES.map((t) => (
-          <button
-            key={t}
-            type="button"
-            className={t === type ? 'start selected' : 'start'}
-            aria-pressed={t === type}
-            onClick={() => {
-              setType(t);
-              setLimit(undefined);
-            }}
-          >
-            <strong>{TASK_LABEL[t]}</strong>
-            <span>{WHAT[t]}</span>
-            <small>
-              {minutes(t)} minutes · {count(ofType(t).length, 'sujet', 'sujets')}
-            </small>
-          </button>
-        ))}
-      </div>
+      <PageHead title="Écrire" lead="Consigne, zone de saisie, chrono et compteur de mots. Rien d’autre, comme le jour de l’examen." />
 
-      <h2 className="section-title">
-        {TASK_LABEL[type]} · choisis un sujet
-        <button type="button" className="btn primary" onClick={random}>
-          <Icon name="shuffle" />
-          Sujet au hasard
+      <section className="sim">
+        <div>
+          <strong>Simulation complète</strong>
+          <span>Trois tâches tirées au sort · 60 minutes · {TASK_TYPES.map(minutes).join(' + ')}</span>
+        </div>
+        <button type="button" className="btn primary" onClick={simulate}>
+          Commencer
+          <Icon name="arrow" size={16} />
         </button>
-      </h2>
-      <fieldset className="limits">
-        <legend>Temps</legend>
-        {SINGLE_TASK_MINUTES.map((m) => (
-          <button key={m} type="button" className={chosen === m ? 'limit on' : 'limit'} aria-pressed={chosen === m} onClick={() => setLimit(m)}>
-            {m} min
-            {m === recommended && <small>conseillé</small>}
+      </section>
+
+      <h2 className="section-title">Une seule tâche</h2>
+      <div className="card picker">
+        <div className="tabs" role="tablist" aria-label="Type de tâche">
+          {TASK_TYPES.map((t) => (
+            <button
+              key={t}
+              type="button"
+              role="tab"
+              aria-selected={t === type}
+              className={t === type ? 'tab on' : 'tab'}
+              onClick={() => {
+                setType(t);
+                setLimit(undefined);
+              }}
+            >
+              <strong>{TASK_LABEL[t]}</strong>
+              <span>{WHAT[t]}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="picker-bar">
+          <fieldset className="seg" aria-label="Temps">
+            {SINGLE_TASK_MINUTES.map((m) => (
+              <button key={m} type="button" className={chosen === m ? 'on' : ''} aria-pressed={chosen === m} onClick={() => setLimit(m)}>
+                {m}
+              </button>
+            ))}
+            <button type="button" className={chosen === null ? 'on' : ''} aria-pressed={chosen === null} onClick={() => setLimit(null)}>
+              Sans chrono
+            </button>
+          </fieldset>
+          <span className="picker-note">
+            {chosen === null
+              ? 'Le temps est mesuré, sans limite'
+              : chosen === recommended
+                ? 'minutes · durée conseillée'
+                : `minutes · conseillé : ${recommended}`}
+          </span>
+          <button type="button" className="btn" onClick={random}>
+            <Icon name="shuffle" />
+            Sujet au hasard
           </button>
-        ))}
-        <button type="button" className={chosen === null ? 'limit on' : 'limit'} aria-pressed={chosen === null} onClick={() => setLimit(null)}>
-          Sans chrono
-        </button>
-      </fieldset>
-      <p className="hint">
-        {chosen === null
-          ? 'Sans chrono, le temps est seulement mesuré. Garde le chrono dès que tu connais la tâche : à l’examen, c’est lui qui manque.'
-          : 'Le chrono démarre dès que tu choisis un sujet. Le hasard tire d’abord un sujet que tu n’as pas encore fait.'}
-      </p>
-      <ul className="card rows">
-        {tasks.map((task) => (
-          <TaskRow key={task.id} task={task} written={texts.filter((t) => t.taskId === task.id)} onStart={() => begin('single', [task], limit)} />
-        ))}
-      </ul>
+        </div>
+
+        <ol className="rows tasks">
+          {tasks.map((task) => (
+            <TaskRow key={task.id} task={task} written={texts.filter((t) => t.taskId === task.id)} onStart={() => begin('single', [task], limit)} />
+          ))}
+        </ol>
+      </div>
     </>
   );
 }
@@ -116,12 +121,10 @@ function TaskRow({ task, written, onStart }: { task: WritingTask; written: TextR
           {task.title}
         </span>
         <span className="task-state">
-          {written.length
-            ? `${count(written.length, 'fois', 'fois')}${scores.length ? ` · meilleur ${scoreText(Math.max(...scores))}` : ' · à corriger'}`
-            : 'Jamais fait'}
+          {written.length > 0 && (scores.length ? scoreText(Math.max(...scores)) : 'à corriger')}
+          {written.length > 1 && ` · ${written.length} fois`}
         </span>
         <span className="task-go">
-          Commencer
           <Icon name="arrow" size={16} />
         </span>
       </button>
