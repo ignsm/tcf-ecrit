@@ -9,6 +9,7 @@ import {
   PencilSimpleLine,
   Shuffle,
   Sparkle,
+  Timer,
   UploadSimple,
   WarningCircle,
 } from '@phosphor-icons/react';
@@ -18,6 +19,7 @@ const ICONS = {
   arrow: ArrowRight,
   book: BookOpenText,
   chevron: CaretDown,
+  clock: Timer,
   copy: Copy,
   download: DownloadSimple,
   gear: GearSix,

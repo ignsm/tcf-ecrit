@@ -80,6 +80,7 @@ export function HomeView() {
 
         <div className="picker-bar">
           <span className="picker-label" id="limit-label">
+            <Icon name="clock" size={20} />
             Chrono
           </span>
           <fieldset className="seg" aria-labelledby="limit-label">
@@ -87,7 +88,7 @@ export function HomeView() {
               limitChoices(tasks[0]).map((m) => (
                 <button key={m} type="button" className={chosen === m ? 'on' : ''} aria-pressed={chosen === m} onClick={() => setLimit(m)}>
                   {m} min
-                  {m === recommended && <small>conseillé</small>}
+                  {m === recommended && <em>conseillé</em>}
                 </button>
               ))}
             <button type="button" className={chosen === null ? 'on' : ''} aria-pressed={chosen === null} onClick={() => setLimit(null)}>
