@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { TASKS } from '../domain/bank.ts';
 import { scoreText } from '../domain/format.ts';
-import { newDraft, pickTask } from '../domain/session.ts';
-import { type SessionMode, SINGLE_TASK_MINUTES, TASK_LABEL, TASK_TYPES, type TaskType, type TextRecord, type WritingTask } from '../domain/types.ts';
+import { limitChoices, newDraft, pickTask } from '../domain/session.ts';
+import { type SessionMode, TASK_LABEL, TASK_TYPES, type TaskType, type TextRecord, type WritingTask } from '../domain/types.ts';
 import { STORAGE_FAILED, store, useStore } from '../store.ts';
 import { Icon } from '../ui/Icon.tsx';
 import { PageHead } from '../ui/layout.tsx';
@@ -49,7 +49,7 @@ export function HomeView() {
       <section className="sim">
         <div>
           <strong>Simulation complète</strong>
-          <span>Trois tâches tirées au sort · 60 minutes · {TASK_TYPES.map(minutes).join(' + ')}</span>
+          <span>Trois tâches tirées au sort, 60 minutes. À la fin du temps, tes textes sont rendus tels quels.</span>
         </div>
         <button type="button" className="btn primary" onClick={simulate}>
           Commencer
@@ -79,23 +79,21 @@ export function HomeView() {
         </div>
 
         <div className="picker-bar">
-          <fieldset className="seg" aria-label="Temps">
-            {SINGLE_TASK_MINUTES.map((m) => (
-              <button key={m} type="button" className={chosen === m ? 'on' : ''} aria-pressed={chosen === m} onClick={() => setLimit(m)}>
-                {m}
-              </button>
-            ))}
+          <span className="picker-label" id="limit-label">
+            Chrono
+          </span>
+          <fieldset className="seg" aria-labelledby="limit-label">
+            {tasks[0] &&
+              limitChoices(tasks[0]).map((m) => (
+                <button key={m} type="button" className={chosen === m ? 'on' : ''} aria-pressed={chosen === m} onClick={() => setLimit(m)}>
+                  {m} min
+                  {m === recommended && <small>conseillé</small>}
+                </button>
+              ))}
             <button type="button" className={chosen === null ? 'on' : ''} aria-pressed={chosen === null} onClick={() => setLimit(null)}>
               Sans chrono
             </button>
           </fieldset>
-          <span className="picker-note">
-            {chosen === null
-              ? 'Le temps est mesuré, sans limite'
-              : chosen === recommended
-                ? 'minutes · durée conseillée'
-                : `minutes · conseillé : ${recommended}`}
-          </span>
           <button type="button" className="btn" onClick={random}>
             <Icon name="shuffle" />
             Sujet au hasard

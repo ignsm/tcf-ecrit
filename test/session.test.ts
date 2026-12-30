@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { endsAt, finishDraft, newDraft, pacing, pickTask, setText, spentSeconds, switchTask } from '../src/domain/session.ts';
+import { endsAt, finishDraft, limitChoices, newDraft, pacing, pickTask, setText, spentSeconds, switchTask } from '../src/domain/session.ts';
 import type { TextRecord, WritingTask } from '../src/domain/types.ts';
 
 const task = (id: string, type: WritingTask['type'], minutes: number): WritingTask => ({
@@ -66,4 +66,8 @@ test('tasks written least often are picked first', () => {
   assert.equal(pickTask('T1', bank, [written('a')])?.id, 'b');
   assert.equal(pickTask('T1', bank, [written('a'), written('b')], () => 0.99)?.id, 'b');
   assert.equal(pickTask('T3', bank, []), undefined);
+});
+
+test('a single task offers its recommended time and longer ones, up to 30 minutes', () => {
+  assert.deepEqual(exam.map(limitChoices), [[10, 15, 20, 30], [20, 25, 30], [30]]);
 });

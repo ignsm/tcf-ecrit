@@ -8,7 +8,7 @@ The interface is in French. Everything runs in the browser; there is no server a
 
 ## What it does
 
-- **Full exam or one task.** A simulation is three tasks drawn at random, in 60 minutes. For a single task you pick the subject from the list or let the app draw one, and you choose the time: the recommended 10, 20 or 30 minutes, any limit up to 30 minutes, or no limit at all.
+- **Full exam or one task.** A simulation is three tasks drawn at random, in 60 minutes. For a single task you pick the subject from the list or let the app draw one, and you choose the time: the recommended 10, 20 or 30 minutes, a longer limit up to 30 minutes, or no limit at all.
 - **Exam conditions.** Clipboard, undo, drag and drop, spellcheck and text replacement are blocked. A bar of French characters (`é`, `ç`, `œ`, `«`…) inserts at the caret, as on the exam computer.
 - **The official word count.** A word is anything between two spaces, so `c'est-à-dire` is one word. Tâche 3 shows the count of each of its two parts.
 - **Pacing.** Each task shows the time spent against the recommended time, and the editor tells you what an overrun costs the tasks that follow.

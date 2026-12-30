@@ -6,8 +6,8 @@ export const TASK_LABEL: Record<TaskType, string> = { T1: 'Tâche 1', T2: 'Tâch
 /** The whole expression écrite paper lasts 60 minutes. */
 export const EXAM_SECONDS = 60 * 60;
 
-/** Time limits offered for a single task, in minutes. The exam itself only limits the whole paper. */
-export const SINGLE_TASK_MINUTES = [10, 15, 20, 25, 30] as const;
+/** The longest time limit offered for a single task, in minutes. */
+export const MAX_TASK_MINUTES = 30;
 
 /** Tâche 3 has two parts with their own word limits. */
 export const T3_PARTS = [

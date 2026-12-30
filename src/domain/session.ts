@@ -1,4 +1,4 @@
-import { type Draft, EXAM_SECONDS, type SessionMode, type TaskType, type TextRecord, type WritingTask } from './types.ts';
+import { type Draft, EXAM_SECONDS, MAX_TASK_MINUTES, type SessionMode, type TaskType, type TextRecord, type WritingTask } from './types.ts';
 import { countWords } from './words.ts';
 
 /**
@@ -33,6 +33,11 @@ export function newDraft(mode: SessionMode, picked: WritingTask[], now: Date = n
 }
 
 /** When the time runs out, in milliseconds. `Infinity` without a limit. */
+/** Time limits offered for a single task: the recommended time, then longer ones up to the maximum. */
+export function limitChoices(task: WritingTask): number[] {
+  return [...new Set([task.minutes, task.minutes + 5, task.minutes + 10, MAX_TASK_MINUTES])].filter((m) => m <= MAX_TASK_MINUTES);
+}
+
 export const endsAt = (draft: Draft) => (draft.limitSeconds === null ? Number.POSITIVE_INFINITY : Date.parse(draft.startedAt) + draft.limitSeconds * 1000);
 
 /** Seconds spent on each task at `at`: what was accumulated plus the task open right now. */

@@ -91,9 +91,9 @@
   margin-left: auto;
 }
 
-.picker-note {
-  color: var(--ink-3);
-  font-size: 13px;
+.picker-label {
+  font-size: 14px;
+  font-weight: 600;
 }
 
 /* Segmented control */
@@ -110,11 +110,12 @@
 }
 
 .seg button {
-  display: grid;
-  place-items: center;
-  min-width: 40px;
-  height: 30px;
-  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
   border: 0;
   border-radius: 7px;
   background: none;
@@ -122,9 +123,11 @@
   font-size: 14px;
   font-variant-numeric: tabular-nums;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .seg button:hover {
+  background: var(--surface);
   color: var(--ink);
 }
 
@@ -132,6 +135,12 @@
   background: var(--accent);
   color: var(--accent-ink);
   font-weight: 600;
+}
+
+.seg small {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.75;
 }
 
 .tasks {
