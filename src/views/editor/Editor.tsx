@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { taskById } from '../../domain/bank.ts';
+import { SOURCES, taskById } from '../../domain/bank.ts';
 import { clock, minutesText } from '../../domain/format.ts';
 import { endsAt, finishDraft, pacing, setText, spentSeconds, switchTask } from '../../domain/session.ts';
 import { type Draft, T3_PARTS, TASK_LABEL } from '../../domain/types.ts';
@@ -191,6 +191,10 @@ export function Editor({ draft, onFinished }: { draft: Draft; onFinished: (sessi
               {task.minWords}–{task.maxWords} mots
             </small>
           </h2>
+          <small>
+            {SOURCES[task.source].label}
+            {task.combination && ` · Combinaison ${task.combination}`}
+          </small>
           <p>{task.prompt}</p>
           {task.documents.map((document, i) => (
             <blockquote key={document}>

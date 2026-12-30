@@ -1,7 +1,32 @@
+import adaptations from '../data/adaptations.json' with { type: 'json' };
 import raw from '../data/tasks.json' with { type: 'json' };
 import type { WritingTask } from './types.ts';
 
-/** The task bank. Its shape is checked by `test/bank.test.ts`. */
-export const TASKS = raw as WritingTask[];
+export const SOURCES = {
+  fei: {
+    kind: 'official-sample-adaptation',
+    label: 'Exemple officiel adapté · France Éducation international · 2022',
+    url: 'https://www.france-education-international.fr/document/tcf-tp-qc-ca-exemple-epreuve-ee',
+  },
+  feb: {
+    kind: 'practice-archive-adaptation',
+    label: 'Entraînement adapté · Prep TCF Canada · février 2025',
+    url: 'https://preptcfcanada.com/fevrier-2025-expression-ecrite/',
+  },
+  jan: {
+    kind: 'practice-archive-adaptation',
+    label: 'Entraînement adapté · Prep TCF Canada · janvier 2024',
+    url: 'https://preptcfcanada.com/janvier-2024-expression-ecrite/',
+  },
+  project: {
+    kind: 'simulation',
+    label: 'Simulation originale · TCF Écrit · banque du 30 décembre 2026',
+    url: 'https://github.com/ignsm/tcf-ecrit/blob/34363248dcafd2b518977856821ebfddac6fce15/src/data/tasks.json',
+  },
+} as const;
 
-export const taskById = (id: string): WritingTask | undefined => TASKS.find((t) => t.id === id);
+export type BankTask = WritingTask & { source: keyof typeof SOURCES; combination?: number };
+
+export const TASKS: BankTask[] = [...(adaptations as BankTask[]), ...raw.map((task) => ({ ...(task as WritingTask), source: 'project' as const }))];
+
+export const taskById = (id: string) => TASKS.find((t) => t.id === id);

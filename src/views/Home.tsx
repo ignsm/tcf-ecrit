@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TASKS } from '../domain/bank.ts';
+import { type BankTask, SOURCES, TASKS } from '../domain/bank.ts';
 import { scoreText } from '../domain/format.ts';
 import { limitChoices, newDraft, pickTask } from '../domain/session.ts';
 import { type SessionMode, TASK_LABEL, TASK_TYPES, type TaskType, type TextRecord, type WritingTask } from '../domain/types.ts';
@@ -101,23 +101,39 @@ export function HomeView() {
           </button>
         </div>
 
-        <ol className="rows tasks">
-          {tasks.map((task) => (
-            <TaskRow key={task.id} task={task} written={texts.filter((t) => t.taskId === task.id)} onStart={() => begin('single', [task], limit)} />
-          ))}
-        </ol>
+        <p className="bank-note">Ces exercices sont rédigés pour l’entraînement. Aucun sujet d’examen passé n’est authentifié.</p>
+        {Object.entries(SOURCES).map(([key, source]) => {
+          const group = tasks.filter((task) => task.source === key);
+          if (!group.length) return null;
+          return (
+            <section key={key}>
+              <h3 className="bank-heading">
+                {source.label}
+                <a href={source.url} target="_blank" rel="noreferrer">
+                  {key === 'fei' ? 'Voir le PDF original' : 'Voir la source'}
+                </a>
+              </h3>
+              <ol className="rows tasks">
+                {group.map((task) => (
+                  <TaskRow key={task.id} task={task} written={texts.filter((t) => t.taskId === task.id)} onStart={() => begin('single', [task], limit)} />
+                ))}
+              </ol>
+            </section>
+          );
+        })}
       </div>
     </>
   );
 }
 
-function TaskRow({ task, written, onStart }: { task: WritingTask; written: TextRecord[]; onStart: () => void }) {
+function TaskRow({ task, written, onStart }: { task: BankTask; written: TextRecord[]; onStart: () => void }) {
   const scores = written.flatMap((t) => (t.review?.score == null ? [] : [t.review.score]));
   return (
     <li>
       <button type="button" className="task-row" onClick={onStart}>
         <span className="task-title" lang="fr">
           {task.title}
+          {task.combination && <small className="task-state"> · Combinaison {task.combination}</small>}
         </span>
         <span className="task-state">
           {written.length > 0 && (scores.length ? scoreText(Math.max(...scores)) : 'à corriger')}

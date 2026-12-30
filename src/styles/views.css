@@ -154,6 +154,26 @@
   letter-spacing: 0.01em;
 }
 
+.bank-note,
+.bank-heading {
+  margin: 0;
+  padding: 12px 18px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.bank-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  background: var(--surface-2);
+}
+
+.bank-heading a {
+  text-decoration: underline;
+}
+
 .tasks {
   counter-reset: task;
   list-style: none;

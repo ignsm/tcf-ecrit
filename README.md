@@ -14,7 +14,7 @@ The interface is in French. Everything runs in the browser; there is no server a
 - **Exam conditions.** Clipboard, undo, drag and drop, spellcheck and text replacement are blocked. A bar of French characters (`é`, `ç`, `œ`, `«`…) inserts at the caret, as on the exam computer.
 - **The official word count.** A word is anything between two spaces, so `c'est-à-dire` is one word. Tâche 3 shows the count of each of its two parts.
 - **Pacing.** Each task shows the time spent against the recommended time, and the editor tells you what an overrun costs the tasks that follow.
-- **A bank of 56 tasks** (20 for Tâche 1, 20 for Tâche 2, 16 for Tâche 3). A random draw takes a task you have not written yet first.
+- **A bank of 93 tasks** (32 for Tâche 1, 32 for Tâche 2, 29 for Tâche 3). A random draw takes a task you have not written yet first.
 - **Review.** Every text gets a score out of 20, the matching NCLC level, a short comment and a list of errors with the correction and the rule. All errors are collected on one page, grouped by type.
 - **Writing advice** for each task: structure, useful phrases and a sample text within the word limit.
 - **Your data stays with you.** Texts live in the browser's `localStorage`. You can export them to a JSON file and import them back.
@@ -72,9 +72,24 @@ src/
 test/       Unit tests for src/domain and the task bank
 ```
 
+### Where the tasks come from
+
+Checked on 2026-12-31. The single-task picker links each group to its source. Dates identify editions or snapshots. None establishes an exam sitting. Each adapted T3 uses two short fictional voices created for this app. Follow the links for the source documents.
+
+| Source                                                                                                                   | T1 / T2 / T3 | What was verified                                                                                                                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [FEI, EE00demo2022](https://www.france-education-international.fr/document/tcf-tp-qc-ca-exemple-epreuve-ee)              | 1 / 1 / 1    | [Official sample for Canada, TP and Québec](https://www.france-education-international.fr/test/exemples-epreuves-tcf). Missing luggage, advice for a visitor, food choices and education. Use the PDF for the exact questions. |
+| [Prep TCF Canada, January 2024](https://preptcfcanada.com/janvier-2024-expression-ecrite/)                               | 8 / 7 / 9    | Public practice archive, combinations 1–9.                                                                                                                                                                                     |
+| [Prep TCF Canada, February 2025](https://preptcfcanada.com/fevrier-2025-expression-ecrite/)                              | 3 / 4 / 3    | Public practice archive, combinations 1, 2, 4 and 5.                                                                                                                                                                           |
+| [Project snapshot](https://github.com/ignsm/tcf-ecrit/blob/34363248dcafd2b518977856821ebfddac6fce15/src/data/tasks.json) | 20 / 20 / 16 | All 56 original simulations retain their IDs and text. No match to a full official sample.                                                                                                                                     |
+
+Prep TCF Canada describes its material as inspired by exams. Only the published themes and task numbers are verified. The combination number identifies the source section, not an authenticated past paper. Some scenarios recur, e.g. a new job (February 2025, combination 1) resembles `t1-nouveau-travail`. A shared topic does not establish provenance. No candidate recollections are included.
+
 ### Adding a task
 
-Tasks live in [`src/data/tasks.json`](src/data/tasks.json):
+For a new adaptation, add the source to [the registry](src/domain/bank.ts) and reference it in [adaptations.json](src/data/adaptations.json). Include the archive combination where applicable. Write fresh instructions and documents. Keep existing IDs stable for saved drafts and texts.
+
+Original simulations live in [`src/data/tasks.json`](src/data/tasks.json):
 
 ```json
 {
@@ -116,7 +131,7 @@ A review is the JSON below. The app accepts it wrapped in other text or in a cod
 
 - This is practice, not the exam. The score comes from a language model and can be wrong; the NCLC level shown is the official conversion of that score, not an official result.
 - The 10 + 20 + 30 minute split is a common recommendation. The exam only limits the total to 60 minutes.
-- The tasks are written for this project in the style of the exam. They are not past papers.
+- The bank includes original simulations and clearly labelled adaptations. See [sources](#where-the-tasks-come-from).
 - Clearing the site data in the browser deletes your texts. Export them from time to time.
 - Not affiliated with France Éducation International, which runs the TCF.
 
