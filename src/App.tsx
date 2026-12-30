@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { count, scoreText } from './domain/format.ts';
+import { REPOSITORY } from './domain/types.ts';
 import { useStore } from './store.ts';
 import { Icon, type IconName } from './ui/Icon.tsx';
 import { Toaster } from './ui/toast.tsx';
@@ -73,6 +74,10 @@ export function App() {
               <span>{count(texts.length, 'texte', 'textes')}</span>
               <strong>{average ?? '—'}</strong>
             </div>
+            <a className="foot-link" href={REPOSITORY} target="_blank" rel="noreferrer">
+              <Icon name="github" size={16} />
+              Code source
+            </a>
           </div>
         </aside>
         <main className="main">
