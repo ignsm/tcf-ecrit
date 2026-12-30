@@ -2,6 +2,8 @@
 
 A writing simulator for the _expression écrite_ paper of the TCF Canada. It gives you the task, a plain text field, a 60-minute clock and a word counter, and nothing else: no spellcheck, no autocorrect, no copy and paste, no undo. When the time is up the field locks and your texts are submitted. You then get them scored out of 20 by an AI model, either through a chat you already use or with your own API key.
 
+**Try it: <https://ignsm.github.io/tcf-ecrit/>**
+
 The interface is in French. Everything runs in the browser; there is no server and no account.
 
 ![The editor during a full exam](docs/editor.jpg)

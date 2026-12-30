@@ -118,6 +118,19 @@
   font-variant-numeric: tabular-nums;
 }
 
+.foot-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+.foot-link:hover {
+  color: var(--ink);
+}
+
 .main {
   width: 100%;
   max-width: 1120px;

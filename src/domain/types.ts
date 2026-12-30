@@ -1,3 +1,6 @@
+/** Where the source lives. */
+export const REPOSITORY = 'https://github.com/ignsm/tcf-ecrit';
+
 export const TASK_TYPES = ['T1', 'T2', 'T3'] as const;
 export type TaskType = (typeof TASK_TYPES)[number];
 

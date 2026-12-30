@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { OPENAI_BASE_URL, PROVIDER_INFO, PROVIDERS, type Provider, type Settings } from '../ai/settings.ts';
 import { count, isoDate } from '../domain/format.ts';
+import { REPOSITORY } from '../domain/types.ts';
 import { extractJson, parseTexts, problemsOf } from '../domain/validate.ts';
 import { STORAGE_FAILED, store, useStore } from '../store.ts';
 import { downloadJson } from '../ui/browser.ts';
@@ -18,6 +19,13 @@ export function SettingsView() {
       />
       <ApiSection />
       <DataSection />
+      <p className="about">
+        TCF Écrit est un logiciel libre, sans lien avec France Éducation International.{' '}
+        <a href={REPOSITORY} target="_blank" rel="noreferrer">
+          Code source sur GitHub
+        </a>
+        .
+      </p>
     </>
   );
 }
